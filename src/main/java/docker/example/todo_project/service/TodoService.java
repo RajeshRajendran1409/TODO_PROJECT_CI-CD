@@ -2,6 +2,7 @@ package docker.example.todo_project.service;
 
 import docker.example.todo_project.database.Todo;
 import docker.example.todo_project.repository.TodoRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -51,5 +52,9 @@ public class TodoService {
     public void deleteTodo(Long id) {
         Todo existing = getTodoById(id);
         todoRepository.delete(existing);
+    }
+
+    public List<Todo> getTodoByStatus(Boolean status) {
+        return todoRepository.findByStatus(status);
     }
 }

@@ -47,4 +47,9 @@ public class TodoController {
         todoService.deleteTodo(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/{status}")
+    public List<Todo> getByStatus(@PathVariable Boolean status) {
+        return todoService.getTodoByStatus(status);
+    }
 }
