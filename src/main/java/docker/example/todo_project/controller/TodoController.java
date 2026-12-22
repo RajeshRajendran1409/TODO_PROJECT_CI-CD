@@ -48,8 +48,8 @@ public class TodoController {
         return ResponseEntity.noContent().build();
     }
 
-//    @GetMapping("/{status}")
-//    public List<Todo> getByStatus(@PathVariable Boolean status) {
-//        return todoService.getTodoByStatus(status);
-//    }
+    @GetMapping("/{status}")
+    public List<Todo> getByStatus(@PathVariable Boolean status) {
+        return todoService.getTodoByStatus(status);
+    }
 }
